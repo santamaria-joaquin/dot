@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffd27f;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    border-left: 5px solid white;
+    border-right: 5px solid white;
+}
+
+#message {
+    color: #70429a;
+    font-size: clamp(28px, 7vw, 55px);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.heart {
+    color: #ff5555;
+    display: inline-block;
+    animation: beat 0.8s infinite;
+}
+
+@keyframes beat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="message"></div>
+</div>
+
+<script>
+const messages = [
+    'I LOVE YOU',
+    'I <3 YOU',
+    'I <3 U',
+    '<3'
+];
+
+let messageIndex = 0;
+
+function showMessage() {
+    const message = messages[messageIndex];
+
+    document.getElementById("message").innerHTML =
+        message.replace(
+            '<3',
+            '<span class="heart">♥</span>'
+        );
+
+    messageIndex = (messageIndex + 1) % messages.length;
+}
+
+showMessage();
+setInterval(showMessage, 1500);
+</script>
+
+</body>
+</html>
