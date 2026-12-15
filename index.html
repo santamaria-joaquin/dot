@@ -2,90 +2,242 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Love You, Sorry na baby criszyl kuhh</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 6th Monthsary, My Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Caveat&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+:root{--red:#7a0a14;--red2:#a3121f;--cream:#fdf6ee;--script:'Great Vibes',cursive;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:var(--red);color:#fff;font-family:var(--serif);overflow-x:hidden}
+section{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;scroll-snap-align:start;overflow:hidden}
+.script{font-family:var(--script);font-weight:400}
+.ph{background:linear-gradient(135deg,#d98a96,#7d3a73);display:flex;align-items:center;justify-content:center;color:#fff8;font-size:12px;text-align:center}
+.ph img,img.fill{width:100%;height:100%;object-fit:cover;display:block}
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.show{opacity:1;transform:none}
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #ffd27f;
-    font-family: Arial, sans-serif;
-}
+/* 1 ENVELOPE */
+#mail{background:linear-gradient(rgba(120,40,90,.45),rgba(120,40,90,.55)),var(--bg1,linear-gradient(#e7a6b8,#8a4a86));background-size:cover;background-position:center}
+#mail h2{font-family:var(--script);font-size:2.6rem;font-weight:400;margin-bottom:18px;text-shadow:0 2px 8px #0005}
+.env{position:relative;width:min(300px,78vw);height:200px;cursor:pointer;animation:float 3s ease-in-out infinite}
+.env .body{position:absolute;inset:0;background:#b0121f;border-radius:6px;box-shadow:0 14px 30px #0006}
+.env .flap{position:absolute;left:0;top:0;width:100%;height:60%;background:#c4182a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3;filter:drop-shadow(0 4px 4px #0004)}
+.env .seal{position:absolute;left:50%;top:52%;width:42px;height:42px;margin:-21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d27a,#b8902c);z-index:4;box-shadow:0 2px 6px #0007;transition:.4s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;transform:scale(2)}
+.hint{margin-top:22px;font-size:.78rem;letter-spacing:1px;opacity:.9}
+@keyframes float{50%{transform:translateY(-10px)}}
 
-.container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 15px;
-    border-left: 5px solid white;
-    border-right: 5px solid white;
-}
+/* 2 HERO */
+#hero{background:var(--bg2,linear-gradient(135deg,#f6dede,#c9a2b8));color:#7a0a14;text-align:center}
+#hero .big{font-size:clamp(3rem,13vw,6.5rem);line-height:1}
+#hero .big small{font-size:.5em}
+#hero .sub{margin-top:8px}
 
-#message {
-    color: #70429a;
-    font-size: clamp(28px, 7vw, 55px);
-    font-weight: bold;
-    white-space: nowrap;
-}
+/* 3 LETTER */
+.letter{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:1000px}
+.frame{width:min(250px,80vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid #fff3;box-shadow:0 10px 24px #0006}
+.textbox{max-width:340px;border:2px solid #fff;border-radius:22px;padding:26px 22px;text-align:center;font-size:.88rem;line-height:1.7;outline:1px solid #fff8;outline-offset:5px}
+.textbox b{display:block;margin-bottom:10px;letter-spacing:1px;font-size:.8rem}
+.doodle{font-size:2.2rem;margin-top:22px}
 
-.heart {
-    color: #ff5555;
-    display: inline-block;
-    animation: beat 0.8s infinite;
-}
+/* 4 POLAROIDS */
+#poly h2{font-size:clamp(2.2rem,8vw,3.4rem);margin-bottom:26px;text-align:center}
+.wall{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:900px}
+.pol{background:#fff;padding:9px 9px 34px;width:min(140px,40vw);box-shadow:0 8px 16px #0006;transform:rotate(var(--r));transition:.4s}
+.pol:hover{transform:rotate(0) scale(1.12);z-index:5}
+.pol .ph{aspect-ratio:1}
+.pol span{position:absolute}
 
-@keyframes beat {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.25);
-    }
-}
+/* 5 FAVORITE */
+#fav{text-align:center}
+#fav h3{letter-spacing:3px;font-size:1rem;font-weight:600;border-bottom:1px solid #fff6;padding-bottom:6px;margin-bottom:18px}
+.strip{display:flex;gap:6px;background:#000;padding:10px;border-radius:6px;box-shadow:0 10px 26px #0008}
+.strip .ph{width:min(190px,42vw);aspect-ratio:4/3}
+#fav p{margin-top:18px;letter-spacing:3px;font-size:.9rem}
+
+/* 6 PAPERS */
+.papers{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.paper{background:var(--cream);color:#333;width:min(250px,86vw);min-height:340px;padding:22px 18px;box-shadow:0 10px 24px #0007;transform:rotate(var(--r));font-size:.78rem;line-height:1.75;position:relative;clip-path:polygon(0 0,97% 1%,100% 100%,2% 99%)}
+.paper .tape{position:absolute;top:-6px;left:50%;width:70px;height:20px;background:#e8b3b799;transform:translateX(-50%) rotate(-3deg)}
+.paper .ph{height:90px;margin-bottom:12px}
+.paper.hand{font-family:'Caveat',cursive;font-size:1.12rem}
+
+/* 7 CAMERA */
+.cloth{width:min(300px,86vw);padding:26px;background:
+ repeating-linear-gradient(0deg,#fff6 0 18px,transparent 18px 36px),
+ repeating-linear-gradient(90deg,#e0252d 0 18px,#fff 18px 36px);
+ transform:rotate(-4deg);box-shadow:0 12px 26px #0008}
+.cam{background:linear-gradient(#e9e9ee,#a9aab4);border-radius:18px;padding:16px;position:relative;box-shadow:0 6px 14px #0007}
+.cam:before{content:"";position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:radial-gradient(#222 35%,#555 36%,#999 60%);border:3px solid #ddd}
+.cam .ph{width:62%;aspect-ratio:1;margin-top:46px;border:6px solid #fff}
+#cam .cap{margin-top:26px;font-family:var(--script);font-size:2rem}
+
+/* 8 VINYL */
+#song{text-align:center}
+#song h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:26px}
+.player{position:relative;width:min(360px,90vw);height:min(300px,76vw)}
+.disc{position:absolute;left:0;top:50%;width:min(270px,70vw);aspect-ratio:1;margin-top:calc(min(270px,70vw)/-2);border-radius:50%;background:repeating-radial-gradient(#0c0c0c 0 3px,#1c1c1c 4px 5px);box-shadow:0 12px 28px #000a;animation:spin 5s linear infinite;animation-play-state:paused}
+.disc.on{animation-play-state:running}
+.disc:after{content:"";position:absolute;inset:36%;border-radius:50%;background:#fff;border:6px solid #111}
+.yt{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(250px,64vw);aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px #000a;background:#000}
+.yt iframe{width:100%;height:100%;border:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{margin-top:20px;background:#fff;color:var(--red);border:0;border-radius:30px;padding:10px 22px;font:600 .85rem var(--serif);cursor:pointer}
+
+/* 9 END */
+#end{background:var(--bg3,linear-gradient(135deg,#3b2a6b,#a0587a));text-align:center}
+#end .big{font-size:clamp(3.2rem,14vw,7rem);line-height:1;text-shadow:0 4px 18px #0007}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:9}
+.heart{position:absolute;bottom:-30px;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 </style>
 </head>
-
 <body>
 
-<div class="container">
-    <div id="message"></div>
-</div>
+<!-- 1. ENVELOPE -->
+<section id="mail">
+  <h2>You got a mail!</h2>
+  <div class="env" id="env"><div class="body"></div><div class="flap"></div><div class="seal"></div></div>
+  <p class="hint">Click the seal to open</p>
+</section>
+
+<!-- 2. HERO -->
+<section id="hero">
+  <div class="big script reveal">Happy <small>6th</small><br>Monthsary<br>My Love</div>
+</section>
+
+<!-- 3. LETTER -->
+<section id="letter">
+  <div class="letter reveal">
+    <div class="frame ph" data-photo="1">Photo 1</div>
+    <div class="textbox">
+      <b>HAPPY MONTHSARY, MY LOVE!</b>
+      It's kind of amazing how six months have already passed. It doesn't feel that long, but at the same time, we've already shared so many memories together. From the random conversations to the small moments that might seem simple to others, they all mean a lot to me because I experienced them with you.
+      <div class="doodle">🧑‍🤝‍🧑</div>
+    </div>
+    <div class="frame ph" data-photo="2">Photo 2</div>
+  </div>
+</section>
+
+<!-- 4. POLAROIDS -->
+<section id="poly">
+  <h2 class="script reveal">Our 6 Months Together</h2>
+  <div class="wall reveal" id="wall"></div>
+</section>
+
+<!-- 5. FAVORITE PERSON -->
+<section id="fav">
+  <div class="reveal">
+    <h3>MY FAVORITE PERSON</h3>
+    <div class="strip"><div class="ph" data-photo="3">Photo</div><div class="ph" data-photo="4">Photo</div></div>
+    <p>I LOVE YOU SO MUCH</p>
+  </div>
+</section>
+
+<!-- 6. PAPERS -->
+<section id="papers">
+  <div class="papers reveal">
+    <div class="paper hand" style="--r:-2deg"><i class="tape"></i>
+      <div class="ph" data-photo="5">Photo</div>
+      Dear love,<br>Thank you for staying, for listening, and for making ordinary days feel special. I'm so lucky it's you.
+    </div>
+    <div class="paper" style="--r:2deg"><i class="tape"></i>
+      Isulat mo dito yung personal na message mo. Pwedeng mahaba, pwedeng maikli. Ito yung part kung saan mo sasabihin lahat ng gusto mong sabihin sa kanya. 💌
+    </div>
+  </div>
+</section>
+
+<!-- 7. CAMERA SCRAPBOOK -->
+<section id="cam">
+  <div class="cloth reveal">
+    <div class="cam"><div class="ph" data-photo="6">Photo</div></div>
+  </div>
+  <p class="cap script reveal">Every memory with you ♡</p>
+</section>
+
+<!-- 8. SONG -->
+<section id="song">
+  <h2 class="script reveal">This song reminds me of you</h2>
+  <div class="player reveal">
+    <div class="disc" id="disc"></div>
+    <div class="yt" id="yt"></div>
+  </div>
+  <button class="btn" id="play">▶ Play our song</button>
+</section>
+
+<!-- 9. END -->
+<section id="end">
+  <div class="big script reveal">Happy 6th<br>Monthsary<br>My Love!</div>
+</section>
+
+<div class="hearts" id="hearts"></div>
 
 <script>
-const messages = [
-    'I LOVE YOU',
-    'I <3 YOU',
-    'I <3 U',
-    '<3'
-];
+/* ====== EDIT HERE ====== */
+const CONFIG = {
+  // Mga photo: ilagay ang file path o link. Iwan na "" kung wala pa.
+  bg1: "",   // beach / cover photo sa envelope
+  bg2: "",   // photo sa "Happy Monthsary" hero
+  bg3: "",   // photo sa ending
+  photos: { 1:"", 2:"", 3:"", 4:"", 5:"", 6:"" },
+  polaroids: ["","","","","","","",""],   // 8 slots
+  youtubeId: "dVBXnm1K6ZY"                // palitan ng YouTube ID ng kanta niyo
+};
+/* ======================= */
 
-let messageIndex = 0;
+// photos
+document.querySelectorAll('[data-photo]').forEach(el=>{
+  const s=CONFIG.photos[el.dataset.photo];
+  if(s) el.innerHTML=`<img src="${s}" alt="">`;
+});
+const rs=document.documentElement.style;
+[["bg1","--bg1"],["bg2","--bg2"],["bg3","--bg3"]].forEach(([k,v])=>{
+  if(CONFIG[k]) rs.setProperty(v,`url("${CONFIG[k]}") center/cover`);
+});
 
-function showMessage() {
-    const message = messages[messageIndex];
+// polaroids
+const wall=document.getElementById('wall');
+CONFIG.polaroids.forEach((s,i)=>{
+  const r=(Math.random()*14-7).toFixed(1);
+  wall.insertAdjacentHTML('beforeend',
+   `<div class="pol" style="--r:${r}deg"><div class="ph">${s?`<img src="${s}" alt="">`:'Photo '+(i+1)}</div></div>`);
+});
 
-    document.getElementById("message").innerHTML =
-        message.replace(
-            '<3',
-            '<span class="heart">♥</span>'
-        );
-
-    messageIndex = (messageIndex + 1) % messages.length;
+// hearts
+function burst(n=14){
+  const box=document.getElementById('hearts');
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');h.className='heart';
+    h.textContent=['💗','💖','❤️','💕'][i%4];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=14+Math.random()*20+'px';
+    h.style.animationDuration=3+Math.random()*3+'s';
+    box.appendChild(h);setTimeout(()=>h.remove(),6500);
+  }
 }
 
-showMessage();
-setInterval(showMessage, 1500);
-</script>
+// envelope
+const env=document.getElementById('env');
+env.addEventListener('click',()=>{
+  env.classList.add('open');burst();
+  setTimeout(()=>document.getElementById('hero').scrollIntoView(),1100);
+});
 
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');if(e.target.closest('#end'))burst(24)}
+}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// vinyl + youtube
+const play=document.getElementById('play'),disc=document.getElementById('disc');
+play.addEventListener('click',()=>{
+  document.getElementById('yt').innerHTML=
+   `<iframe src="https://www.youtube.com/embed/${CONFIG.youtubeId}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  disc.classList.add('on');play.style.display='none';
+});
+</script>
 </body>
 </html>
